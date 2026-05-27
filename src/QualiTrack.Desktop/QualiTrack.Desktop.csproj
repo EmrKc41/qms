@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>QualityMonitoringSystem</AssemblyName>
+    <RootNamespace>QualiTrack.Desktop</RootNamespace>
+    <ApplicationTitle>Quality Monitoring System</ApplicationTitle>
+    <AssemblyTitle>Quality Monitoring System</AssemblyTitle>
+    <Product>Quality Monitoring System</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QualiTrack.Domain\QualiTrack.Domain.csproj" />
+    <ProjectReference Include="..\QualiTrack.Application\QualiTrack.Application.csproj" />
+    <ProjectReference Include="..\QualiTrack.Infrastructure\QualiTrack.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm"                       Version="8.3.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting"                Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json"     Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug"          Version="8.0.1" />
+    <PackageReference Include="MaterialDesignThemes"                        Version="5.1.0" />
+    <PackageReference Include="MaterialDesignColors"                        Version="3.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Customer / factory branding.  Copied to the output folder so both
+         the WPF layer (loaded as a BitmapImage from a relative URI) and
+         the Excel / PDF builders (loaded from disk by Path.Combine) can
+         use it from the same place. -->
+    <Content Include="Assets\beycelik.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,171 @@
+<UserControl x:Class="QualiTrack.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             FontFamily="{StaticResource Font.Body}"
+             FontSize="13">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title + project picker -->
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Bugün — Özet" FontSize="24" FontWeight="SemiBold"
+                               Foreground="{StaticResource Brand.ExcelBrush}"/>
+                    <TextBlock Text="{Binding TodayReferenceCount, StringFormat='{}{0} referans · son 7 gün trend'}"
+                               Opacity="0.7" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}"
+                              DisplayMemberPath="Code" Width="180"
+                              materialDesign:HintAssist.Hint="Proje"/>
+                    <Button Command="{Binding RefreshCommand}"
+                            Background="Transparent" BorderThickness="0"
+                            Margin="8,0,0,0" Cursor="Hand" ToolTip="Yenile">
+                        <materialDesign:PackIcon Kind="Refresh" Width="22" Height="22"
+                                                 Foreground="{StaticResource Brand.ExcelBrush}"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- KPI strip -->
+            <UniformGrid Grid.Row="1" Rows="1" Columns="4" Margin="0,0,0,18">
+                <materialDesign:Card Style="{StaticResource KpiCard}">
+                    <Grid>
+                        <Border Height="4" VerticalAlignment="Top"
+                                Background="{StaticResource Brand.ExcelBrush}" CornerRadius="10,10,0,0"/>
+                        <StackPanel Margin="18,18,18,16">
+                            <TextBlock Text="BUGÜN — TOPLAM" Style="{StaticResource KpiLabel}"/>
+                            <TextBlock Text="{Binding TodayTotal, StringFormat={}{0:N0}}"
+                                       Style="{StaticResource KpiValue}"
+                                       Foreground="{StaticResource Brand.ExcelBrush}"/>
+                            <TextBlock Text="{Binding TotalDelta}" FontSize="11" Opacity="0.7" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <materialDesign:Card Style="{StaticResource KpiCard}">
+                    <Grid>
+                        <Border Height="4" VerticalAlignment="Top"
+                                Background="{StaticResource Brand.OkBrush}" CornerRadius="10,10,0,0"/>
+                        <StackPanel Margin="18,18,18,16">
+                            <TextBlock Text="OK" Style="{StaticResource KpiLabel}"/>
+                            <TextBlock Text="{Binding TodayOk, StringFormat={}{0:N0}}"
+                                       Style="{StaticResource KpiValue}"
+                                       Foreground="{StaticResource Brand.OkBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <materialDesign:Card Style="{StaticResource KpiCard}">
+                    <Grid>
+                        <Border Height="4" VerticalAlignment="Top"
+                                Background="{StaticResource Brand.NokBrush}" CornerRadius="10,10,0,0"/>
+                        <StackPanel Margin="18,18,18,16">
+                            <TextBlock Text="NOK" Style="{StaticResource KpiLabel}"/>
+                            <TextBlock Text="{Binding TodayNok, StringFormat={}{0:N0}}"
+                                       Style="{StaticResource KpiValue}"
+                                       Foreground="{StaticResource Brand.NokBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <materialDesign:Card Style="{StaticResource KpiCard}" Margin="0">
+                    <Grid>
+                        <Border Height="4" VerticalAlignment="Top"
+                                Background="{StaticResource Brand.FttBrush}" CornerRadius="10,10,0,0"/>
+                        <StackPanel Margin="18,18,18,16">
+                            <TextBlock Text="FTT" Style="{StaticResource KpiLabel}"/>
+                            <TextBlock Text="{Binding TodayFtt, StringFormat={}{0:P2}}"
+                                       Style="{StaticResource KpiValue}"
+                                       Foreground="{StaticResource Brand.FttBrush}"/>
+                            <TextBlock Text="{Binding FttDelta}" FontSize="11" Opacity="0.7" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+            </UniformGrid>
+
+            <!-- 7-day trend mini chart -->
+            <materialDesign:Card Grid.Row="2" Padding="20" Margin="0,0,0,18" UniformCornerRadius="10"
+                                 materialDesign:ElevationAssist.Elevation="Dp2">
+                <StackPanel>
+                    <TextBlock Text="Son 7 Gün — Üretim / FTT" FontWeight="SemiBold" FontSize="14"
+                               Foreground="{StaticResource Brand.ExcelBrush}" Margin="0,0,0,12"/>
+                    <ItemsControl ItemsSource="{Binding TrendPoints}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="4,0" Padding="8,12" CornerRadius="6"
+                                        Background="#F5F7FA" BorderBrush="#E0E4EA" BorderThickness="1">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Day, StringFormat=dd.MM}"
+                                                   FontSize="11" Opacity="0.7" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Total, StringFormat={}{0:N0}}"
+                                                   FontSize="16" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource Brand.ExcelBrush}"
+                                                   HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding Ftt, StringFormat={}{0:P1}}"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource Brand.FttBrush}"
+                                                   HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Nok, StringFormat='NOK {0:N0}'}"
+                                                   FontSize="10" Opacity="0.7"
+                                                   Foreground="{StaticResource Brand.NokBrush}"
+                                                   HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Top problems -->
+            <materialDesign:Card Grid.Row="3" Padding="20" UniformCornerRadius="10"
+                                 materialDesign:ElevationAssist.Elevation="Dp2">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <materialDesign:PackIcon Kind="AlertCircleOutline" Width="22" Height="22"
+                                                 Foreground="{StaticResource Brand.NokBrush}"
+                                                 VerticalAlignment="Center"/>
+                        <TextBlock Text="Bugünün En Problemli Referansları" FontWeight="SemiBold" FontSize="14"
+                                   Foreground="{StaticResource Brand.NokBrush}"
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding TopProblems}" RowHeight="40">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="REFERANS" Binding="{Binding ReferenceCode}" Width="240" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="TOPLAM"   Binding="{Binding Toplam, StringFormat={}{0:N0}}"  Width="100" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="NOK"      Binding="{Binding Nok, StringFormat={}{0:N0}}"     Width="80"  IsReadOnly="True">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource Brand.NokBrush}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="HATA %"   Binding="{Binding HataFreq, StringFormat={}{0:P2}}" Width="110" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="AÇIKLAMA" Binding="{Binding DefectDescription}" Width="*" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </materialDesign:Card>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

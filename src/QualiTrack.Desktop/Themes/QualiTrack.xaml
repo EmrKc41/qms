@@ -1,0 +1,230 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                    xmlns:conv="clr-namespace:QualiTrack.Desktop.Converters">
+
+    <!-- ================================================================
+         ORDERING POLICY  (do not reshuffle blindly)
+         WPF ResourceDictionary StaticResource lookups DO NOT support
+         forward references at parse time.  Keep the file ordered
+         strictly from least- to most-dependent:
+            1. converters                (no dependencies)
+            2. colors                    (no dependencies)
+            3. brushes                   (depend on colors)
+            4. typography                (no dependencies)
+            5. drawings / images         (depend on brushes)
+            6. implicit styles           (depend on brushes / typography)
+            7. keyed styles              (depend on everything above)
+         ================================================================ -->
+
+    <!-- 1. CONVERTERS -->
+    <conv:BoolToOnlineBrushConverter         x:Key="Bool2OnlineBrush"/>
+    <conv:NullOrEmptyToVisibilityConverter   x:Key="NullOrEmpty2Vis"/>
+    <conv:IntToVisibilityConverter           x:Key="Int2Vis"/>
+
+    <!-- 2. COLORS -->
+    <Color x:Key="Brand.Excel">#1F4E78</Color>
+    <Color x:Key="Brand.Ok">#2E7D32</Color>
+    <Color x:Key="Brand.Nok">#C62828</Color>
+    <Color x:Key="Brand.Rw">#F9A825</Color>
+    <Color x:Key="Brand.Ftt">#1565C0</Color>
+    <Color x:Key="Brand.NokRowBg">#FFF8E1</Color>
+
+    <!-- 3. BRUSHES -->
+    <SolidColorBrush x:Key="Brand.ExcelBrush"    Color="{StaticResource Brand.Excel}"/>
+    <SolidColorBrush x:Key="Brand.OkBrush"       Color="{StaticResource Brand.Ok}"/>
+    <SolidColorBrush x:Key="Brand.NokBrush"      Color="{StaticResource Brand.Nok}"/>
+    <SolidColorBrush x:Key="Brand.RwBrush"       Color="{StaticResource Brand.Rw}"/>
+    <SolidColorBrush x:Key="Brand.FttBrush"      Color="{StaticResource Brand.Ftt}"/>
+    <SolidColorBrush x:Key="Brand.NokRowBgBrush" Color="{StaticResource Brand.NokRowBg}"/>
+
+    <!-- 4. TYPOGRAPHY -->
+    <FontFamily x:Key="Font.Body">Roboto, Segoe UI, sans-serif</FontFamily>
+
+    <!-- 5. DRAWINGS / IMAGES (depend on brushes) -->
+    <!-- Application icon: rounded indigo square + Q glyph + green check.
+         Used for Window.Icon (taskbar / Alt-Tab) and title-bar logo. -->
+    <DrawingImage x:Key="QmsAppIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Brand.ExcelBrush}">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,256,256" RadiusX="44" RadiusY="44"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="White" Thickness="20" StartLineCap="Round" EndLineCap="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="115,128" RadiusX="58" RadiusY="58"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="White" Thickness="20" StartLineCap="Round" EndLineCap="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <LineGeometry StartPoint="148,162" EndPoint="186,200"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#4CAF50">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#4CAF50" Thickness="14" StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 92,128 L 110,148 L 142,108"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 6. IMPLICIT STYLES (apply to every instance of the target type) -->
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Body}"/>
+    </Style>
+
+    <Style TargetType="DataGrid">
+        <Setter Property="Background"               Value="Transparent"/>
+        <Setter Property="BorderThickness"          Value="0"/>
+        <Setter Property="HeadersVisibility"        Value="Column"/>
+        <Setter Property="GridLinesVisibility"      Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#E0E0E0"/>
+        <Setter Property="RowBackground"            Value="White"/>
+        <Setter Property="AlternatingRowBackground" Value="#F7F8FA"/>
+        <Setter Property="RowHeight"                Value="46"/>
+        <Setter Property="ColumnHeaderHeight"       Value="44"/>
+        <Setter Property="CanUserAddRows"           Value="False"/>
+        <Setter Property="AutoGenerateColumns"      Value="False"/>
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background"      Value="{StaticResource Brand.ExcelBrush}"/>
+        <Setter Property="Foreground"      Value="White"/>
+        <Setter Property="FontWeight"      Value="SemiBold"/>
+        <Setter Property="FontSize"        Value="11"/>
+        <Setter Property="Padding"         Value="14,8"/>
+        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+        <Setter Property="BorderBrush"     Value="#33FFFFFF"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="VerticalContentAlignment"   Value="Center"/>
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Padding"          Value="12,4"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#E8EAF6"/>
+                <Setter Property="Foreground" Value="Black"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 7. KEYED STYLES -->
+    <Style x:Key="KpiCard" TargetType="materialDesign:Card">
+        <Setter Property="UniformCornerRadius" Value="10"/>
+        <Setter Property="Padding"             Value="0"/>
+        <Setter Property="Margin"              Value="0,0,14,0"/>
+        <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp3"/>
+    </Style>
+
+    <Style x:Key="KpiLabel" TargetType="TextBlock">
+        <Setter Property="FontSize"     Value="11"/>
+        <Setter Property="FontWeight"   Value="SemiBold"/>
+        <Setter Property="Foreground"   Value="#757575"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+
+    <Style x:Key="KpiValue" TargetType="TextBlock">
+        <Setter Property="FontSize"   Value="30"/>
+        <Setter Property="FontWeight" Value="DemiBold"/>
+        <Setter Property="Margin"     Value="0,6,0,0"/>
+    </Style>
+
+    <Style x:Key="HeroReportButton" TargetType="Button">
+        <Setter Property="Background"      Value="{StaticResource Brand.ExcelBrush}"/>
+        <Setter Property="BorderBrush"     Value="{StaticResource Brand.ExcelBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground"      Value="White"/>
+        <Setter Property="FontSize"        Value="15"/>
+        <Setter Property="FontWeight"      Value="SemiBold"/>
+        <Setter Property="Padding"         Value="24,12"/>
+        <Setter Property="Cursor"          Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="root" Property="Background" Value="#1B4366"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="root" Property="Background" Value="#173A57"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="root" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NavRailItem" TargetType="RadioButton">
+        <Setter Property="Cursor"                     Value="Hand"/>
+        <Setter Property="Background"                 Value="Transparent"/>
+        <Setter Property="Foreground"                 Value="{DynamicResource MaterialDesignBody}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment"   Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="root"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Margin="6,4">
+                        <Grid>
+                            <Border x:Name="accent"
+                                    Width="4" HorizontalAlignment="Left"
+                                    Background="{StaticResource Brand.ExcelBrush}"
+                                    CornerRadius="2,0,0,2"
+                                    Visibility="Collapsed"/>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="0,10"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="root" Property="Background" Value="#11000000"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="root"   Property="Background" Value="#1A3F51B5"/>
+                            <Setter TargetName="accent" Property="Visibility" Value="Visible"/>
+                            <Setter Property="Foreground" Value="{StaticResource Brand.ExcelBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,61 @@
+# ─── .NET build artifacts ────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.pdb
+*.cache
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+
+# ─── Visual Studio / Rider / VSCode ──────────────────────────────────
+.vs/
+.idea/
+.vscode/
+*.sln.docstates
+.history/
+
+# ─── NuGet ───────────────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+packages/
+
+# ─── Test / coverage ─────────────────────────────────────────────────
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# ─── Local config / secrets (publishable Supabase key is public; even
+#     so, keep machine-specific overrides out of git) ─────────────────
+appsettings.local.json
+*.local.json
+secrets.json
+
+# ─── SQLite cache ────────────────────────────────────────────────────
+*.db
+*.db-shm
+*.db-wal
+local.db
+
+# ─── Generated reports during dev / smoke testing ────────────────────
+*.xlsx
+*.pdf
+
+# ─── Logs ────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── OS junk ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# ─── Misc ────────────────────────────────────────────────────────────
+*.bak
+*.tmp

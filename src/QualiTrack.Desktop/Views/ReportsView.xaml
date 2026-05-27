@@ -1,0 +1,201 @@
+<UserControl x:Class="QualiTrack.Desktop.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             FontFamily="{StaticResource Font.Body}"
+             FontSize="13">
+
+    <Grid MaxWidth="980" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- 0 title  -->
+            <RowDefinition Height="Auto"/>   <!-- 1 filter -->
+            <RowDefinition Height="Auto"/>   <!-- 2 KPI strip -->
+            <RowDefinition Height="Auto"/>   <!-- 3 anomaly card -->
+            <RowDefinition Height="Auto"/>   <!-- 4 hero buttons -->
+            <RowDefinition Height="Auto"/>   <!-- 5 status -->
+            <RowDefinition Height="*"/>      <!-- 6 info -->
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Günlük Rapor" FontSize="24" FontWeight="SemiBold"
+                       Foreground="{StaticResource Brand.ExcelBrush}"/>
+            <TextBlock Text="Excel + PDF aynı verilerden senkron üretilir."
+                       Opacity="0.7" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Filter card -->
+        <materialDesign:Card Grid.Row="1" Padding="14,10" Margin="0,0,0,16"
+                             UniformCornerRadius="6"
+                             materialDesign:ElevationAssist.Elevation="Dp1">
+            <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="CalendarMonth" Width="20" Height="20"
+                                         VerticalAlignment="Center" Opacity="0.7"/>
+                <DatePicker SelectedDate="{Binding SelectedDate}" Width="150" Margin="8,0,0,0"
+                            materialDesign:HintAssist.Hint="Tarih"/>
+                <ComboBox ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}"
+                          DisplayMemberPath="Code" Width="200" Margin="20,0,0,0"
+                          materialDesign:HintAssist.Hint="Proje"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- Live preview cards -->
+        <UniformGrid Grid.Row="2" Rows="1" Columns="5" Margin="0,0,0,20">
+            <materialDesign:Card Style="{StaticResource KpiCard}">
+                <Grid>
+                    <Border Height="4" VerticalAlignment="Top"
+                            Background="{StaticResource Brand.ExcelBrush}" CornerRadius="10,10,0,0"/>
+                    <StackPanel Margin="14,16,14,14">
+                        <TextBlock Text="REFERANS" Style="{StaticResource KpiLabel}"/>
+                        <TextBlock Text="{Binding PreviewReferenceCount}"
+                                   Style="{StaticResource KpiValue}" FontSize="26"
+                                   Foreground="{StaticResource Brand.ExcelBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+
+            <materialDesign:Card Style="{StaticResource KpiCard}">
+                <Grid>
+                    <Border Height="4" VerticalAlignment="Top"
+                            Background="{StaticResource Brand.ExcelBrush}" CornerRadius="10,10,0,0"/>
+                    <StackPanel Margin="14,16,14,14">
+                        <TextBlock Text="TOPLAM" Style="{StaticResource KpiLabel}"/>
+                        <TextBlock Text="{Binding PreviewTotal, StringFormat={}{0:N0}}"
+                                   Style="{StaticResource KpiValue}" FontSize="26"
+                                   Foreground="{StaticResource Brand.ExcelBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+
+            <materialDesign:Card Style="{StaticResource KpiCard}">
+                <Grid>
+                    <Border Height="4" VerticalAlignment="Top"
+                            Background="{StaticResource Brand.NokBrush}" CornerRadius="10,10,0,0"/>
+                    <StackPanel Margin="14,16,14,14">
+                        <TextBlock Text="NOK" Style="{StaticResource KpiLabel}"/>
+                        <TextBlock Text="{Binding PreviewNok, StringFormat={}{0:N0}}"
+                                   Style="{StaticResource KpiValue}" FontSize="26"
+                                   Foreground="{StaticResource Brand.NokBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+
+            <materialDesign:Card Style="{StaticResource KpiCard}">
+                <Grid>
+                    <Border Height="4" VerticalAlignment="Top"
+                            Background="{StaticResource Brand.FttBrush}" CornerRadius="10,10,0,0"/>
+                    <StackPanel Margin="14,16,14,14">
+                        <TextBlock Text="FTT" Style="{StaticResource KpiLabel}"/>
+                        <TextBlock Text="{Binding PreviewFtt, StringFormat={}{0:P2}}"
+                                   Style="{StaticResource KpiValue}" FontSize="26"
+                                   Foreground="{StaticResource Brand.FttBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+
+            <materialDesign:Card Style="{StaticResource KpiCard}" Margin="0">
+                <Grid>
+                    <Border Height="4" VerticalAlignment="Top"
+                            Background="{StaticResource Brand.RwBrush}" CornerRadius="10,10,0,0"/>
+                    <StackPanel Margin="14,16,14,14">
+                        <TextBlock Text="NOK'lı REF." Style="{StaticResource KpiLabel}"/>
+                        <TextBlock Text="{Binding PreviewNokRefCount}"
+                                   Style="{StaticResource KpiValue}" FontSize="26"
+                                   Foreground="{StaticResource Brand.RwBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+        </UniformGrid>
+
+        <!-- Anomaly card (collapses to nothing when list empty) -->
+        <materialDesign:Card Grid.Row="3" Margin="0,0,0,18" UniformCornerRadius="10"
+                             materialDesign:ElevationAssist.Elevation="Dp2"
+                             Background="#FFF3E0"
+                             BorderBrush="{StaticResource Brand.NokBrush}" BorderThickness="0,0,0,3"
+                             Visibility="{Binding Anomalies.Count, Converter={StaticResource Int2Vis}}">
+            <StackPanel Margin="16,14">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <materialDesign:PackIcon Kind="AlertOctagonOutline" Width="22" Height="22"
+                                             Foreground="{StaticResource Brand.NokBrush}"/>
+                    <TextBlock Text="Anomali Algılandı" FontWeight="SemiBold" FontSize="14"
+                               Foreground="{StaticResource Brand.NokBrush}"
+                               Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding Anomalies}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Reference}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Reason}" TextWrapping="Wrap" Opacity="0.85"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- Hero action -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Style="{StaticResource HeroReportButton}"
+                    Command="{Binding BuildAllCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="FileCheck" Width="22" Height="22"
+                                             VerticalAlignment="Center"/>
+                    <TextBlock Text="Günlük Raporu Üret  (Excel + PDF)"
+                               Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Command="{Binding OpenOutputFolderCommand}"
+                    Background="Transparent"
+                    BorderBrush="{StaticResource Brand.ExcelBrush}" BorderThickness="1"
+                    Foreground="{StaticResource Brand.ExcelBrush}"
+                    materialDesign:ButtonAssist.CornerRadius="6"
+                    Margin="12,0,0,0" Padding="14,8" Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="FolderOpen" Width="18" Height="18"/>
+                    <TextBlock Text="Klasörü Aç" Margin="6,0,0,0"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <!-- Status -->
+        <Border Grid.Row="5" Background="#E8EAF6"
+                CornerRadius="4" Padding="12,8" Margin="0,0,0,16"
+                Visibility="{Binding StatusMessage, Converter={StaticResource NullOrEmpty2Vis}}">
+            <StackPanel>
+                <TextBlock Text="{Binding StatusMessage}" FontStyle="Italic"
+                           Foreground="{StaticResource Brand.ExcelBrush}"/>
+                <TextBlock Text="{Binding LastExcelPath}" FontSize="11" Opacity="0.6" Margin="0,2,0,0"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding LastPdfPath}" FontSize="11" Opacity="0.6"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Info -->
+        <materialDesign:Card Grid.Row="6" UniformCornerRadius="6"
+                             Background="#FFFCEF" BorderBrush="#F9A825" BorderThickness="0,0,0,3"
+                             materialDesign:ElevationAssist.Elevation="Dp0">
+            <StackPanel Margin="16,14">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="Information" Width="20" Height="20"
+                                             Foreground="#8A6D00"/>
+                    <TextBlock Text="Vardiya Sonu Akışı" FontWeight="SemiBold" Margin="8,0,0,0"
+                               Foreground="#8A6D00"/>
+                </StackPanel>
+                <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="20" Foreground="#5C4A00">
+                    1. Veri Girişi sekmesinde tüm referansları girin ve <Bold>Ctrl+S</Bold> ile kaydedin.<LineBreak/>
+                    2. Bu ekranda tarih + proje seçin, <Bold>Günlük Raporu Üret</Bold>'e basın.<LineBreak/>
+                    3. Excel + PDF aynı anda masaüstüne kaydedilir.<LineBreak/>
+                    4. Excel'i açın, Sayfa 3'teki boş placeholder'lara WhatsApp fotoğraflarını yapıştırın.<LineBreak/>
+                    5. İki dosyayı da mailinize ekleyip gönderin.
+                </TextBlock>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>
