@@ -312,9 +312,6 @@ VS'de: **QualiTrack.Desktop** startup project, **F5**.
 
 ---
 
-<div align="center">
-
-*Made with ☕ and a lot of "şu yorumu biraz daha profesyonel hale getirebilir miyiz?" iterations.*
 
 **Beycelik · Quality Monitoring System**
 
